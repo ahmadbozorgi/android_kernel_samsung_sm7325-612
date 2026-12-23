@@ -27,23 +27,17 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y build-essential bc bison flex libssl-dev libncurses5-dev \
-            libncursesw5-dev xz-utils tar cpio git curl wget rsync file python3 python3-pip
-
-      - name: Install LLVM/clang (ACK pinned toolchain)
-        run: |
-          CLANG_DIR=$HOME/android/prebuilts/clang/host/linux-x86/clang-r596125
-          mkdir -p "$CLANG_DIR/bin"
-          curl -fsSL https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/master-clang-r596125.tar.gz \
-            | tar -xz -C "$CLANG_DIR" || \
-          (echo "clang archive unavailable, installing system clang"; \
-           sudo apt-get install -y clang lld llvm)
-          echo "CLANG=$CLANG_DIR/bin" >> $GITHUB_ENV
+            libncursesw5-dev xz-utils tar cpio git curl wget rsync file python3 python3-pip \
+            clang lld llvm
 
       - name: Install Rust toolchain
         run: |
           curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --component rust-src
           echo "$HOME/.cargo/bin" >> $GITHUB_PATH
           echo "RUSTBIN=$HOME/.rustup/toolchains/1.82.0-x86_64-unknown-linux-gnu/bin" >> $GITHUB_ENV
+
+      - name: Set clang path (system clang)
+        run: echo "CLANG=/usr/bin" >> $GITHUB_ENV
 
       - name: Add memory & battery optimization config fragment
         working-directory: ./kernel-src
@@ -79,7 +73,6 @@ jobs:
         run: |
           chmod +x build-ack.sh
           ./build-ack.sh config
-          # Apply optimization fragment on top
           ARCH=arm64 LLVM=$CLANG/ ./scripts/kconfig/merge_config.sh -m -O ../out-ack ../out-ack/.config arch/arm64/configs/a52sxq_optimize.fragment >/dev/null
           ./build-ack.sh olddefconfig
 

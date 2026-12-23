@@ -29,6 +29,12 @@ jobs:
           mkdir -p ack/arch/arm64/configs
           cp patches/ack-6.18/a52sxq_gki.fragment ack/arch/arm64/configs/a52sxq_gki.fragment
 
+      - name: Copy a52sxq DTS into ack/ arch/arm64/boot/dts/qcom/
+        working-directory: ./kernel-src
+        run: |
+          mkdir -p ack/arch/arm64/boot/dts/qcom
+          cp patches/ack-6.18/sm7325-samsung-a52sxq.dts ack/arch/arm64/boot/dts/qcom/sm7325-samsung-a52sxq.dts
+
       - name: Install build dependencies + clang at ACK expected path
         run: |
           sudo apt-get update -qq
@@ -108,5 +114,5 @@ jobs:
           name: a52sxq-kernel
           path: |
             kernel-src/out-ack/arch/arm64/boot/Image
-            kernel-src/out-ack/qcom/sm7325-samsung-a52sxq.dtb
+            kernel-src/out-ack/arch/arm64/boot/dts/qcom/sm7325-samsung-a52sxq.dtb
           retention-days: 7

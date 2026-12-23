@@ -23,6 +23,12 @@ jobs:
           git clone --depth 1 --filter=blob:none --single-branch --branch android16-6.12 \
             https://android.googlesource.com/kernel/common/ ack
 
+      - name: Copy a52sxq_gki.fragment into ack/ arch/arm64/configs/
+        working-directory: ./kernel-src
+        run: |
+          mkdir -p ack/arch/arm64/configs
+          cp patches/ack-6.18/a52sxq_gki.fragment ack/arch/arm64/configs/a52sxq_gki.fragment
+
       - name: Install build dependencies + clang at ACK expected path
         run: |
           sudo apt-get update -qq

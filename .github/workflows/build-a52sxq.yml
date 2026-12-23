@@ -10,12 +10,18 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
-      - name: Checkout kernel source
+      - name: Checkout kernel source (patches + config fragments)
         uses: actions/checkout@v4
         with:
           repository: kusti420/galaxy-a52s-kernel
           ref: main
           path: kernel-src
+
+      - name: Clone Android Common Kernel into ack/
+        working-directory: ./kernel-src
+        run: |
+          git clone --depth 1 --filter=blob:none --single-branch --branch android16-6.12 \
+            https://android.googlesource.com/kernel/common/ ack
 
       - name: Install build dependencies
         run: |

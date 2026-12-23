@@ -92,8 +92,11 @@ jobs:
         run: |
           chmod +x build-ack.sh
           ./build-ack.sh config
+          # Apply optimization fragment on top
+          cp arch/arm64/configs/a52sxq_optimize.fragment ack/arch/arm64/configs/a52sxq_optimize.fragment
+          cd ack
           ARCH=arm64 LLVM=$CLANG/ ./scripts/kconfig/merge_config.sh -m -O ../out-ack ../out-ack/.config arch/arm64/configs/a52sxq_optimize.fragment >/dev/null
-          ./build-ack.sh olddefconfig
+          ARCH=arm64 LLVM=$CLANG/ make O=../out-ack olddefconfig >/dev/null
 
       - name: Build Image + a52sxq dtb
         working-directory: ./kernel-src

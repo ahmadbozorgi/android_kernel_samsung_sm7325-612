@@ -104,9 +104,9 @@ jobs:
           ARCH=arm64 LLVM=$CLANG/ ./scripts/kconfig/merge_config.sh -m -O ../out-ack ../out-ack/.config arch/arm64/configs/a52sxq_optimize.fragment >/dev/null
           ARCH=arm64 LLVM=$CLANG/ make O=../out-ack olddefconfig >/dev/null
 
-      - name: Build Image + a52sxq dtb
+      - name: Build Image (DTB skipped — extract from stock boot image)
         working-directory: ./kernel-src
-        run: ./build-ack.sh
+        run: ./build-ack.sh Image
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
@@ -114,5 +114,4 @@ jobs:
           name: a52sxq-kernel
           path: |
             kernel-src/out-ack/arch/arm64/boot/Image
-            kernel-src/out-ack/arch/arm64/boot/dts/qcom/sm7325-samsung-a52sxq.dtb
           retention-days: 7

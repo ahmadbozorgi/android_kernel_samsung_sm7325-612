@@ -45,13 +45,7 @@ jobs:
           mkdir -p $HOME/android/prebuilts/clang/host/linux-x86/clang-r596125/bin
           ln -sf $(which clang) $HOME/android/prebuilts/clang/host/linux-x86/clang-r596125/bin/clang
           ln -sf $(which clang++) $HOME/android/prebuilts/clang/host/linux-x86/clang-r596125/bin/clang++
-          ln -sf $(which ld.lld) $HOME/android/prebuilts/clang/host/linux-x86/clang-r596125/bin/ld.lld
-          ln -sf $(which lld) $HOME/android/prebuilts/clang/host/linux-x86/clang-r596125/bin/lld
-          ln -sf $(which llvm-readelf) $HOME/android/prebuilts/clang/host/linux-x86/clang-r596125/bin/llvm-readelf
-          ln -sf $(which llvm-objcopy) $HOME/android/prebuilts/clang/host/linux-x86/clang-r596125/bin/llvm-objcopy
-          ln -sf $(which llvm-nm) $HOME/android/prebuilts/clang/host/linux-x86/clang-r596125/bin/llvm-nm
-          ln -sf $(which llvm-strip) $HOME/android/prebuilts/clang/host/linux-x86/clang-r596125/bin/llvm-strip
-          ln -sf $(which llvm-objdump) $HOME/android/prebuilts/clang/host/linux-x86/clang-r596125/bin/llvm-objdump
+          for tool in $(which llvm-*); do ln -sf "$tool" $HOME/android/prebuilts/clang/host/linux-x86/clang-r596125/bin/$(basename "$tool"); done
           echo "CLANG=$HOME/android/prebuilts/clang/host/linux-x86/clang-r596125/bin" >> $GITHUB_ENV
 
       - name: Install Rust toolchain
